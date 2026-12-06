@@ -184,5 +184,26 @@ rep("""    lidScale(lidL, 600, lidS);
 rep("      else lidS = 0.02 + 0.98 * Math.sin(Math.PI * p);",
     "      else lidS = Math.max(0.06, Math.sin(Math.PI * p));")
 
+rep("""  var recorder = null, recChunks = [], recRAF = 0, recImgBusy = false;""",
+    """  var recorder = null, recChunks = [], recRAF = 0, recImgBusy = false, recMime = 'video/webm';""")
+rep("""      var rec = null;
+      try { rec = new MediaRecorder(stream, { mimeType: 'video/webm' }); }
+      catch (e) { rec = new MediaRecorder(stream); }""",
+    """      var rec = null;
+      recMime = 'video/webm';
+      var cands = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
+      for (var ci = 0; ci < cands.length; ci++) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[ci])) { recMime = cands[ci]; break; }
+      }
+      try { rec = new MediaRecorder(stream, { mimeType: recMime }); }
+      catch (e) { rec = new MediaRecorder(stream); recMime = rec.mimeType || recMime; }""")
+rep("""      var blob = new Blob(recChunks, { type: 'video/webm' });""",
+    """      var isMp4 = recMime.indexOf('mp4') >= 0;
+      var blob = new Blob(recChunks, { type: recMime.split(';')[0] });""")
+rep("""      a.download = 'karton.webm';""",
+    """      a.download = isMp4 ? 'karton.mp4' : 'karton.webm';""")
+rep("""      setStatus('تحمل التسجيل');""",
+    """      setStatus(isMp4 ? 'تحمل التسجيل (MP4)' : 'تحمل التسجيل (WebM)');""")
+
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
 print('index.html written:', len(html.encode('utf-8')), 'bytes')
