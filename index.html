@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ary" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كرتون كيهضر</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFFFF; color: #111827; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { padding: 14px 18px 4px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.35rem; font-weight: 800; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 10px 14px 28px; }
+  .stage { border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden; background: #F3D9B8; }
+  .stage svg { display: block; width: 100%; height: auto; }
+  .controls { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  .btn { appearance: none; cursor: pointer; border: 0; border-radius: 11px; padding: 11px 18px; font-weight: 700; font-size: 0.98rem; min-height: 46px; background: #111827; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.alt { background: #fff; color: #111827; border: 1.5px solid #111827; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.on { background: #B3261E; }
+  .txtrow { display: flex; gap: 10px; margin-top: 12px; }
+  .txtrow input { flex: 1; border: 1.5px solid #D1D5DB; border-radius: 11px; padding: 11px 14px; font: inherit; min-height: 46px; background: #fff; color: #111827; }
+  .progrow { display: none; align-items: center; gap: 10px; margin-top: 12px; }
+  .progrow.show { display: flex; }
+  .progrow input[type="range"] { flex: 1; accent-color: #111827; }
+  .status { text-align: center; color: #6B7280; font-size: 0.92rem; min-height: 1.4em; margin: 12px 0 0; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header><h1>كرتون كيهضر</h1></header>
+<div class="wrap">
+  <div class="stage">
+  <svg id="stage" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="كرتون كيهضر">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFE9BE"/>
+        <stop offset="0.45" stop-color="#FFC98C"/>
+        <stop offset="0.78" stop-color="#FF9E6B"/>
+        <stop offset="1" stop-color="#FF8560"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#FFF3C4" stop-opacity="0.95"/>
+        <stop offset="0.55" stop-color="#FFD98F" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#FFD98F" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F6DCB9"/>
+        <stop offset="1" stop-color="#EFC79C"/>
+      </linearGradient>
+      <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#A9743F"/>
+        <stop offset="1" stop-color="#8A5A2E"/>
+      </linearGradient>
+      <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#BC8547"/>
+        <stop offset="1" stop-color="#9C6B34"/>
+      </linearGradient>
+      <radialGradient id="vignette" cx="0.5" cy="0.46" r="0.85">
+        <stop offset="0.62" stop-color="#7A3E14" stop-opacity="0"/>
+        <stop offset="1" stop-color="#7A3E14" stop-opacity="0.20"/>
+      </radialGradient>
+      <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5FA653"/>
+        <stop offset="1" stop-color="#3E7D3A"/>
+      </linearGradient>
+      <!-- potted plant symbol, base of pot at (0,0) -->
+      <g id="plantSym">
+        <path d="M-17 0 L17 0 L13 -26 L-13 -26 Z" fill="#C96F4A" stroke="#5A3A26" stroke-width="3.5"/>
+        <rect x="-19" y="-33" width="38" height="9" rx="3" fill="#B85F3C" stroke="#5A3A26" stroke-width="3.5"/>
+        <path d="M0 -30 C-4 -52 -18 -62 -30 -66 C-22 -48 -12 -38 0 -30 Z" fill="url(#leafGrad)" stroke="#2F5D2C" stroke-width="3"/>
+        <path d="M0 -30 C2 -56 12 -68 24 -74 C24 -54 14 -40 0 -30 Z" fill="url(#leafGrad)" stroke="#2F5D2C" stroke-width="3"/>
+        <path d="M0 -30 C-1 -48 -4 -58 -10 -70 C2 -64 6 -46 0 -30 Z" fill="#6FB45F" stroke="#2F5D2C" stroke-width="3"/>
+        <path d="M0 -30 C6 -44 18 -50 28 -50 C20 -36 8 -30 0 -30 Z" fill="#6FB45F" stroke="#2F5D2C" stroke-width="3"/>
+        <path d="M0 -30 C-8 -42 -20 -46 -28 -44 C-20 -32 -8 -28 0 -30 Z" fill="url(#leafGrad)" stroke="#2F5D2C" stroke-width="3"/>
+      </g>
+      <!-- teapot symbol, base at (0,0) -->
+      <g id="teapotSym">
+        <ellipse cx="0" cy="-16" rx="30" ry="19" fill="#F3E5CF" stroke="#5A3A26" stroke-width="3.5"/>
+        <path d="M-28 -20 C-40 -24 -46 -32 -47 -40 C-38 -38 -31 -32 -28 -26 Z" fill="#F3E5CF" stroke="#5A3A26" stroke-width="3.5"/>
+        <path d="M28 -24 C40 -26 44 -18 40 -10 C37 -4 30 -4 27 -8" fill="none" stroke="#5A3A26" stroke-width="4.5"/>
+        <rect x="-9" y="-40" width="18" height="7" rx="3" fill="#E8D3AE" stroke="#5A3A26" stroke-width="3"/>
+        <circle cx="0" cy="-44" r="4.5" fill="#C96F4A" stroke="#5A3A26" stroke-width="3"/>
+        <path d="M-20 -8 Q0 -2 20 -8" fill="none" stroke="#D9BE8C" stroke-width="3.5"/>
+      </g>
+      <!-- small vase symbol, base at (0,0) -->
+      <g id="vaseSym">
+        <path d="M-7 -34 L7 -34 L11 -8 Q12 0 0 0 Q-12 0 -11 -8 Z" fill="#7FA6A3" stroke="#3D5A58" stroke-width="3.5"/>
+        <path d="M0 -34 C-2 -46 -8 -52 -15 -55 M0 -34 C1 -48 6 -54 12 -58 M0 -34 L0 -56" stroke="#3E7D3A" stroke-width="3.5" fill="none"/>
+        <circle cx="-15" cy="-57" r="5" fill="#E58A7C" stroke="#A34A3E" stroke-width="2.5"/>
+        <circle cx="13" cy="-60" r="5" fill="#F2B880" stroke="#A34A3E" stroke-width="2.5"/>
+        <circle cx="0" cy="-59" r="5.5" fill="#E58A7C" stroke="#A34A3E" stroke-width="2.5"/>
+      </g>
+    </defs>
+
+    <!-- ======== WALL ======== -->
+    <rect x="0" y="0" width="1280" height="720" fill="url(#wallGrad)"/>
+    <rect x="0" y="0" width="1280" height="720" fill="#FF9E57" opacity="0.05"/>
+
+    <!-- ======== WINDOW ======== -->
+    <g>
+      <rect x="428" y="48" width="424" height="436" rx="10" fill="#8A5A33"/>
+      <rect x="442" y="62" width="396" height="408" fill="url(#skyGrad)"/>
+      <circle cx="640" cy="330" r="150" fill="url(#sunGlow)"/>
+      <circle cx="640" cy="330" r="52" fill="#FFE9A8" stroke="#FFD98F" stroke-width="3"/>
+      <path d="M442 420 Q540 372 640 402 Q740 432 838 396 L838 470 L442 470 Z" fill="#E8906B" opacity="0.75"/>
+      <path d="M442 446 Q560 408 680 438 Q780 460 838 436 L838 470 L442 470 Z" fill="#D97B54" opacity="0.8"/>
+      <g fill="#FFF6E3" opacity="0.92">
+        <ellipse cx="520" cy="140" rx="52" ry="17"/>
+        <ellipse cx="556" cy="126" rx="36" ry="14"/>
+        <ellipse cx="486" cy="128" rx="28" ry="12"/>
+      </g>
+      <g fill="#FFEEDD" opacity="0.9">
+        <ellipse cx="742" cy="196" rx="46" ry="15"/>
+        <ellipse cx="772" cy="184" rx="30" ry="12"/>
+      </g>
+      <g fill="#FFF6E3" opacity="0.75">
+        <ellipse cx="600" cy="238" rx="34" ry="11"/>
+        <ellipse cx="624" cy="229" rx="22" ry="9"/>
+      </g>
+      <rect x="442" y="62" width="396" height="408" fill="none" stroke="#6E4525" stroke-width="6"/>
+      <rect x="634" y="62" width="12" height="408" fill="#8A5A33"/>
+      <rect x="442" y="258" width="396" height="11" fill="#8A5A33"/>
+      <rect x="420" y="478" width="440" height="18" rx="6" fill="#A9743F" stroke="#6E4525" stroke-width="4"/>
+      <ellipse cx="640" cy="300" rx="330" ry="270" fill="#FFBE78" opacity="0.13"/>
+    </g>
+
+    <!-- ======== LEFT BOOKSHELF ======== -->
+    <g>
+      <rect x="30" y="56" width="312" height="516" rx="8" fill="#7C4F27"/>
+      <rect x="42" y="68" width="288" height="492" fill="#96662F"/>
+      <g id="booksL"></g>
+      <rect x="42" y="176" width="288" height="11" fill="#7C4F27"/>
+      <rect x="42" y="294" width="288" height="11" fill="#7C4F27"/>
+      <rect x="42" y="412" width="288" height="11" fill="#7C4F27"/>
+      <rect x="42" y="530" width="288" height="11" fill="#7C4F27"/>
+      <rect x="30" y="56" width="312" height="516" rx="8" fill="none" stroke="#5A3A1E" stroke-width="5"/>
+      <use href="#plantSym" transform="translate(88,176) scale(0.82)"/>
+      <use href="#teapotSym" transform="translate(282,294) scale(0.9)"/>
+    </g>
+
+    <!-- ======== RIGHT BOOKSHELF ======== -->
+    <g>
+      <rect x="938" y="56" width="312" height="516" rx="8" fill="#7C4F27"/>
+      <rect x="950" y="68" width="288" height="492" fill="#96662F"/>
+      <g id="booksR"></g>
+      <rect x="950" y="176" width="288" height="11" fill="#7C4F27"/>
+      <rect x="950" y="294" width="288" height="11" fill="#7C4F27"/>
+      <rect x="950" y="412" width="288" height="11" fill="#7C4F27"/>
+      <rect x="950" y="530" width="288" height="11" fill="#7C4F27"/>
+      <rect x="938" y="56" width="312" height="516" rx="8" fill="none" stroke="#5A3A1E" stroke-width="5"/>
+      <use href="#vaseSym" transform="translate(1004,176) scale(0.9)"/>
+      <use href="#plantSym" transform="translate(1188,412) scale(0.95)"/>
+      <use href="#plantSym" transform="translate(724,480) scale(0.8)"/>
+    </g>
+
+    <!-- floor shadow under desk area -->
+    <ellipse cx="640" cy="700" rx="560" ry="34" fill="#B4762E" opacity="0.25"/>
+
+    <!-- ======== CHAIR ======== -->
+    <g>
+      <rect x="492" y="298" width="296" height="300" rx="42" fill="#343941" stroke="#22252A" stroke-width="5"/>
+      <rect x="512" y="318" width="256" height="150" rx="30" fill="#3D434C"/>
+      <rect x="500" y="128" width="280" height="168" rx="46" fill="#343941" stroke="#22252A" stroke-width="5"/>
+      <rect x="524" y="148" width="232" height="128" rx="34" fill="#41474F"/>
+      <rect x="524" y="204" width="232" height="10" fill="#2E3339"/>
+      <path d="M540 150 Q640 132 740 150 L740 178 Q640 160 540 178 Z" fill="#4A515A" opacity="0.8"/>
+    </g>
+
+    <!-- ======== CHARACTER ======== -->
+    <g id="charGroup">
+      <!-- neck -->
+      <path d="M610 386 L670 386 L672 448 Q640 462 608 448 Z" fill="#F2C49B" stroke="#2B2118" stroke-width="4.5"/>
+      <path d="M610 386 L672 386 L672 420 Q640 434 610 420 Z" fill="#DEA26E" opacity="0.65"/>
+      <!-- hood behind shoulders -->
+      <path d="M520 500 Q530 420 640 414 Q750 420 760 500 Q700 462 640 462 Q580 462 520 500 Z" fill="#17573A" stroke="#0F3D27" stroke-width="4.5"/>
+      <!-- torso: green hoodie -->
+      <path d="M462 660 L472 512 Q480 448 566 430 L714 430 Q800 448 808 512 L818 660 Z" fill="#1E6B45" stroke="#0F3D27" stroke-width="5"/>
+      <path d="M714 430 Q800 448 808 512 L818 660 L742 660 Q762 540 714 430 Z" fill="#17573A" opacity="0.75"/>
+      <path d="M520 470 Q512 560 524 650 M566 452 Q556 540 562 640" fill="none" stroke="#14492F" stroke-width="4" opacity="0.55"/>
+      <path d="M598 434 L640 486 L682 434 L664 424 L640 452 L616 424 Z" fill="#17573A" stroke="#0F3D27" stroke-width="4"/>
+      <path d="M618 470 L608 528 M662 470 L672 528" stroke="#DCE8D2" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="607" cy="534" r="5" fill="#C8D6BC"/>
+      <circle cx="673" cy="534" r="5" fill="#C8D6BC"/>
+      <path d="M566 640 L566 596 Q640 582 714 596 L714 640" fill="none" stroke="#14492F" stroke-width="4" opacity="0.5"/>
+
+      <!-- head -->
+      <g id="headGroup">
+        <ellipse cx="538" cy="306" rx="17" ry="24" fill="#F2C49B" stroke="#2B2118" stroke-width="4.5"/>
+        <ellipse cx="742" cy="306" rx="17" ry="24" fill="#F2C49B" stroke="#2B2118" stroke-width="4.5"/>
+        <ellipse cx="640" cy="296" rx="104" ry="118" fill="#F2C49B" stroke="#2B2118" stroke-width="5"/>
+        <path d="M700 196 Q742 250 736 330 Q732 392 700 414 Q724 330 706 240 Q700 214 700 196 Z" fill="#E3A671" opacity="0.38"/>
+        <ellipse cx="570" cy="342" rx="17" ry="10" fill="#F0A868" opacity="0.35"/>
+        <ellipse cx="712" cy="342" rx="15" ry="9" fill="#F0A868" opacity="0.3"/>
+        <!-- hair: dark brown, wavy, side fringe -->
+        <path d="M534 268 Q524 168 596 138 Q640 122 688 140 Q754 162 748 262 Q747 282 738 292 Q740 240 716 224 Q724 262 706 276 Q700 232 668 224 Q640 250 606 240 Q566 230 556 262 Q546 246 550 224 Q536 244 534 268 Z" fill="#4A2F22" stroke="#2B1A10" stroke-width="5"/>
+        <path d="M560 190 Q600 150 660 148 M576 214 Q606 182 648 178 M690 160 Q716 184 722 214" fill="none" stroke="#6B4630" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M586 168 Q626 140 676 146" fill="none" stroke="#7A5138" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+        <!-- eyebrows -->
+        <path d="M576 256 Q599 245 624 253" fill="none" stroke="#33200F" stroke-width="9" stroke-linecap="round"/>
+        <path d="M656 253 Q681 245 704 256" fill="none" stroke="#33200F" stroke-width="9" stroke-linecap="round"/>
+        <!-- eyes -->
+        <g>
+          <ellipse cx="600" cy="288" rx="16" ry="18" fill="#FFFFFF" stroke="#2B2118" stroke-width="3.5"/>
+          <circle cx="601" cy="291" r="6.5" fill="#2B2118"/>
+          <circle cx="603.5" cy="288" r="2.2" fill="#FFFFFF"/>
+          <path id="lidL" d="M582 270 Q600 262 618 270 L618 288 Q600 280 582 288 Z" fill="#F2C49B"/>
+        </g>
+        <g>
+          <ellipse cx="680" cy="288" rx="16" ry="18" fill="#FFFFFF" stroke="#2B2118" stroke-width="3.5"/>
+          <circle cx="681" cy="291" r="6.5" fill="#2B2118"/>
+          <circle cx="683.5" cy="288" r="2.2" fill="#FFFFFF"/>
+          <path id="lidR" d="M662 270 Q680 262 698 270 L698 288 Q680 280 662 288 Z" fill="#F2C49B"/>
+        </g>
+        <!-- nose -->
+        <path d="M652 296 L640 330 Q647 339 659 334" fill="none" stroke="#B97F4E" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- mouth (shapes set by JS per viseme) -->
+        <g id="mouth" transform="translate(640,368)">
+          <path id="mouthOuter" d="M-24 0 Q0 7 24 0" fill="none" stroke="#7A4A2B" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse id="tongue" cx="0" cy="20" rx="13" ry="7" fill="#E88A7C" style="display:none"/>
+          <path id="teethL" d="" fill="#FFFDF6" stroke="#D8CFC4" stroke-width="1.5"/>
+          <path id="teethU" d="" fill="#FFFDF6" stroke="#D8CFC4" stroke-width="1.5"/>
+        </g>
+        <!-- light goatee on chin only -->
+        <path d="M613 398 Q640 418 667 398 Q662 424 640 428 Q618 424 613 398 Z" fill="#6B4A35" opacity="0.42"/>
+        <path d="M624 408 Q640 416 656 408 M628 418 Q640 423 652 418" stroke="#54382A" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ======== DESK ======== -->
+    <g>
+      <rect x="0" y="606" width="1280" height="114" fill="url(#woodGrad)"/>
+      <path d="M0 606 L1280 606 L1280 628 L0 628 Z" fill="url(#deskTopGrad)"/>
+      <path d="M0 628 L1280 628 L1280 640 L0 640 Z" fill="#6E4525" opacity="0.55"/>
+      <path d="M60 668 Q300 660 520 668 M760 690 Q1000 682 1220 690 M120 700 Q420 694 700 700" stroke="#7A4E28" stroke-width="3" fill="none" opacity="0.5"/>
+      <rect x="0" y="606" width="1280" height="6" fill="#5A3A1E" opacity="0.6"/>
+    </g>
+
+    <!-- microphone (left of desk) -->
+    <g>
+      <ellipse cx="404" cy="612" rx="52" ry="9" fill="#3A2A18" opacity="0.28"/>
+      <ellipse cx="404" cy="606" rx="40" ry="8" fill="#2E3339" stroke="#1D2025" stroke-width="3.5"/>
+      <rect x="398" y="520" width="11" height="86" rx="5" fill="#3A4048" stroke="#1D2025" stroke-width="3.5"/>
+      <path d="M404 528 L438 492" stroke="#3A4048" stroke-width="9" stroke-linecap="round"/>
+      <g transform="rotate(38 452 478)">
+        <rect x="434" y="438" width="37" height="76" rx="17" fill="#454B54" stroke="#1D2025" stroke-width="4"/>
+        <path d="M438 458 L467 458 M438 472 L467 472 M438 486 L467 486" stroke="#2B3036" stroke-width="3.5"/>
+        <circle cx="452" cy="447" r="3.5" fill="#E58A7C"/>
+      </g>
+    </g>
+
+    <!-- mug -->
+    <g>
+      <ellipse cx="316" cy="612" rx="30" ry="6" fill="#3A2A18" opacity="0.25"/>
+      <path d="M292 570 L340 570 L336 610 L296 610 Z" fill="#B6493B" stroke="#6E2A20" stroke-width="4"/>
+      <path d="M340 578 Q358 582 354 594 Q351 604 338 602" fill="none" stroke="#6E2A20" stroke-width="4.5"/>
+      <ellipse cx="316" cy="570" rx="24" ry="5" fill="#8A352A"/>
+    </g>
+
+    <!-- desk books stack (right) -->
+    <g>
+      <ellipse cx="902" cy="612" rx="86" ry="9" fill="#3A2A18" opacity="0.25"/>
+      <rect x="838" y="592" width="128" height="17" rx="4" fill="#7FA6A3" stroke="#3D5A58" stroke-width="3.5"/>
+      <rect x="846" y="576" width="112" height="16" rx="4" fill="#B6493B" stroke="#6E2A20" stroke-width="3.5"/>
+      <rect x="854" y="561" width="96" height="15" rx="4" fill="#D9A441" stroke="#8A6420" stroke-width="3.5"/>
+    </g>
+
+    <!-- closed laptop edge (right) -->
+    <g>
+      <ellipse cx="1090" cy="614" rx="105" ry="9" fill="#3A2A18" opacity="0.25"/>
+      <path d="M1006 612 L1176 612 L1160 574 L1032 574 Z" fill="#2E3339" stroke="#1D2025" stroke-width="4"/>
+      <path d="M1032 574 L1160 574 L1152 592 L1042 592 Z" fill="#4A515A"/>
+      <rect x="996" y="610" width="196" height="9" rx="4" fill="#22252A"/>
+    </g>
+
+    <!-- warm grade + vignette -->
+    <rect x="0" y="0" width="1280" height="720" fill="url(#vignette)" pointer-events="none"/>
+  </svg>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnMic" type="button">🎤 ميكرو</button>
+    <button class="btn alt" id="btnFile" type="button">📁 صوت</button>
+    <input type="file" id="fileInput" accept="audio/*" class="hidden" />
+    <button class="btn alt hidden" id="btnPlay" type="button">⏸</button>
+    <button class="btn" id="btnRec" type="button">⏺ سجل</button>
+    <button class="btn on hidden" id="btnStopRec" type="button">⏹ وقف</button>
+  </div>
+  <div class="progrow" id="progRow">
+    <span id="progCur">0:00</span>
+    <input type="range" id="prog" min="0" max="1000" value="0" />
+    <span id="progDur">0:00</span>
+  </div>
+  <div class="txtrow">
+    <input type="text" id="txtSpeak" placeholder="كتب هنا…" />
+    <button class="btn" id="btnSpeak" type="button">هضر</button>
+  </div>
+  <p class="status" id="status"></p>
+  <audio id="fileAudio" class="hidden"></audio>
+  <canvas id="recCanvas" width="1280" height="720" class="hidden"></canvas>
+</div>
+<script>
+'use strict';
+/* ================= Pure core (unit-tested in Node) ================= */
+function classify(b) {
+  if (!b || b.rms < 0.05) return 'closed';
+  if (b.fric >= 0.5 && b.fric >= b.high) return 'F';
+  if (b.centroid >= 2200) return 'I';
+  if (b.centroid >= 1400) return 'E';
+  if (b.centroid <= 450 && b.low <= 0.65 && b.mid <= 0.4) return 'U';
+  if (b.centroid <= 800 && b.high <= 0.15) return 'O';
+  return 'A';
+}
+var LETTER_VISEME = {
+  'ا':'A','أ':'A','إ':'I','آ':'A','ع':'A','ح':'A','ه':'A','خ':'A','غ':'A','ق':'A',
+  'ي':'I','ئ':'I','س':'I','ش':'I','ص':'I','ز':'I','ث':'I',
+  'و':'U','ؤ':'U','ب':'closed','م':'closed','ف':'F',
+  'ت':'E','د':'E','ط':'E','ن':'E','ل':'E','ر':'E','ك':'E','ج':'E','ذ':'E','ظ':'E','ض':'E',
+  'a':'A','e':'E','i':'I','y':'I','o':'O','u':'U','b':'closed','m':'closed','p':'closed',
+  'f':'F','v':'F','s':'I','z':'I','c':'I'
+};
+function letterViseme(ch) {
+  if (!ch) return 'closed';
+  var v = LETTER_VISEME[ch] || LETTER_VISEME[ch.toLowerCase()];
+  if (v) return v;
+  if (/[a-zA-Z]/.test(ch)) return 'E';
+  return 'closed';
+}
+var Karton = { classify: classify, letterViseme: letterViseme };
+if (typeof window !== 'undefined') window.Karton = Karton;
+
+/* ================= Browser app ================= */
+if (typeof document !== 'undefined') {
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status');
+  function setStatus(t) { statusEl.textContent = t || ''; }
+
+  /* ---------- procedural books (seeded, deterministic) ---------- */
+  var seed = 1234567;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var PALETTE = ['#B6493B','#C96F4A','#D9A441','#7FA6A3','#4E7A9B','#8A5FA0','#5E8C4E','#C2B280','#96506B','#3E6B6F','#D98E5F','#6B7FA3'];
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function fillRow(g, x0, baseY, x1) {
+    var x = x0;
+    while (x < x1 - 14) {
+      var r = rnd();
+      if (r < 0.10) { /* horizontal stack */
+        var sw = 46 + rnd() * 10, sy = baseY;
+        var n = 3 + Math.floor(rnd() * 2);
+        for (var i = 0; i < n; i++) {
+          var bh = 11 + rnd() * 4;
+          g.appendChild(el('rect', { x: x + rnd() * 3, y: sy - bh, width: sw - rnd() * 6, height: bh, rx: 2.5,
+            fill: PALETTE[Math.floor(rnd() * PALETTE.length)], stroke: 'rgba(43,26,16,0.5)', 'stroke-width': 2 }));
+          sy -= bh;
+        }
+        x += sw + 8;
+      } else if (r < 0.08) { /* gap */
+        x += 9 + rnd() * 10;
+      } else {
+        var bw = 13 + rnd() * 11, bhgt = 60 + rnd() * 38;
+        var tilt = rnd() < 0.14 ? (rnd() * 6 - 3) : 0;
+        var book = el('g', {});
+        if (tilt) book.setAttribute('transform', 'rotate(' + tilt.toFixed(1) + ' ' + (x + bw / 2) + ' ' + baseY + ')');
+        var col = PALETTE[Math.floor(rnd() * PALETTE.length)];
+        book.appendChild(el('rect', { x: x, y: baseY - bhgt, width: bw, height: bhgt, rx: 2.5, fill: col, stroke: 'rgba(43,26,16,0.55)', 'stroke-width': 2 }));
+        book.appendChild(el('rect', { x: x + 3, y: baseY - bhgt + 8, width: bw - 6, height: 5, fill: 'rgba(255,246,227,0.55)' }));
+        if (rnd() < 0.5) book.appendChild(el('rect', { x: x + 3, y: baseY - 16, width: bw - 6, height: 4, fill: 'rgba(255,246,227,0.4)' }));
+        g.appendChild(book);
+        x += bw + 1.8;
+      }
+    }
+  }
+  function fillShelf(gid, x0, x1, gaps) {
+    var g = $(gid);
+    var bases = [176, 294, 412, 530];
+    for (var row = 0; row < 4; row++) {
+      var gap = gaps && gaps[row];
+      if (gap) { fillRow(g, x0, bases[row], gap[0]); fillRow(g, gap[1], bases[row], x1); }
+      else fillRow(g, x0, bases[row], x1);
+    }
+  }
+  fillShelf('booksL', 50, 322, { 0: [50, 128], 1: [238, 322] });
+  fillShelf('booksR', 958, 1230, { 0: [958, 1042], 2: [1146, 1230] });
+
+  /* ---------- mouth shapes ---------- */
+  var SHAPES = {
+    closed: { outer: 'M-24 0 Q0 7 24 0', fill: 'none', stroke: '#7A4A2B', teethU: '', teethL: '', tongue: false },
+    A: { outer: 'M-23 -19 Q0 -25 23 -19 Q29 8 17 28 Q0 38 -17 28 Q-29 8 -23 -19 Z', fill: '#71302A', stroke: 'none',
+         teethU: 'M-23 -19 Q0 -25 23 -19 L20 -5 Q0 -11 -20 -5 Z', teethL: 'M-13 27 Q0 31 13 27 L11 20 Q0 24 -11 20 Z', tongue: true },
+    E: { outer: 'M-33 -8 Q0 -14 33 -8 Q35 5 0 11 Q-35 5 -33 -8 Z', fill: '#71302A', stroke: 'none',
+         teethU: 'M-33 -8 Q0 -14 33 -8 L31 1 Q0 -4 -31 1 Z', teethL: '', tongue: false },
+    I: { outer: 'M-36 -4 Q0 -8 36 -4 Q36 4 0 7 Q-36 4 -36 -4 Z', fill: '#71302A', stroke: 'none',
+         teethU: 'M-36 -4 Q0 -8 36 -4 L36 2 Q0 -2 -36 2 Z', teethL: '', tongue: false },
+    O: { outer: 'M-15 0 C-15 -10 -8 -17 0 -17 C8 -17 15 -10 15 0 C15 10 8 17 0 17 C-8 17 -15 10 -15 0 Z', fill: '#71302A', stroke: 'none',
+         teethU: '', teethL: '', tongue: true },
+    U: { outer: 'M-8 0 C-8 -5 -4 -8 0 -8 C4 -8 8 -5 8 0 C8 5 4 8 0 8 C-4 8 -8 5 -8 0 Z', fill: '#71302A', stroke: 'none',
+         teethU: '', teethL: '', tongue: false },
+    F: { outer: 'M-21 -5 Q0 -9 21 -5 Q21 6 0 9 Q-21 6 -21 -5 Z', fill: '#71302A', stroke: 'none',
+         teethU: 'M-21 -5 Q0 -9 21 -5 L21 3 Q0 0 -21 3 Z', teethL: '', tongue: false }
+  };
+  var mouthEl = $('mouth'), outerEl = $('mouthOuter'), teethUEl = $('teethU'), teethLEl = $('teethL'), tongueEl = $('tongue');
+  var shownViseme = '';
+  function setMouth(v, vol) {
+    if (v !== shownViseme) {
+      shownViseme = v;
+      var s = SHAPES[v] || SHAPES.closed;
+      outerEl.setAttribute('d', s.outer);
+      outerEl.setAttribute('fill', s.fill);
+      outerEl.setAttribute('stroke', s.stroke);
+      teethUEl.setAttribute('d', s.teethU);
+      teethLEl.setAttribute('d', s.teethL);
+      tongueEl.style.display = s.tongue ? '' : 'none';
+      if (v === 'O') { tongueEl.setAttribute('cy', 9); tongueEl.setAttribute('rx', 7); tongueEl.setAttribute('ry', 4); }
+      else { tongueEl.setAttribute('cy', 20); tongueEl.setAttribute('rx', 13); tongueEl.setAttribute('ry', 7); }
+    }
+    var sc = v === 'closed' ? 1 : 0.62 + 0.5 * Math.min(1, vol);
+    mouthEl.setAttribute('transform', 'translate(640,368) scale(1,' + sc.toFixed(3) + ')');
+  }
+
+  /* ---------- audio engine ---------- */
+  var actx = null, analyser = null, micStream = null, micSource = null, fileSource = null, recDest = null;
+  var freqData = null, timeData = null;
+  var mode = 'idle'; /* idle | mic | file | tts */
+  function ensureCtx() {
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return true; }
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.55;
+      recDest = actx.createMediaStreamDestination();
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      timeData = new Uint8Array(analyser.fftSize);
+      var au = $('fileAudio');
+      fileSource = actx.createMediaElementSource(au);
+      fileSource.connect(analyser);
+      analyser.connect(actx.destination);
+      fileSource.connect(recDest);
+      return true;
+    } catch (e) { setStatus('الصوت ما خدمش فهاد المتصفح'); return false; }
+  }
+  function bandAvg(lo, hi) {
+    var rate = actx.sampleRate, n = freqData.length;
+    var i0 = Math.max(1, Math.floor(lo / rate * analyser.fftSize));
+    var i1 = Math.min(n - 1, Math.ceil(hi / rate * analyser.fftSize));
+    var s = 0, c = 0;
+    for (var i = i0; i <= i1; i++) { s += freqData[i]; c++; }
+    return c ? (s / c) / 255 : 0;
+  }
+  function analyse() {
+    analyser.getByteFrequencyData(freqData);
+    analyser.getByteTimeDomainData(timeData);
+    var sum = 0;
+    for (var i = 0; i < timeData.length; i++) { var d = (timeData[i] - 128) / 128; sum += d * d; }
+    var rms = Math.sqrt(sum / timeData.length) * 2.4;
+    var wsum = 0, esum = 0, n = freqData.length, rate = actx.sampleRate;
+    for (var j = 1; j < n; j++) { var f = j * rate / analyser.fftSize; wsum += f * freqData[j]; esum += freqData[j]; }
+    var centroid = esum ? wsum / esum : 0;
+    return { rms: rms, low: bandAvg(100, 400), mid: bandAvg(400, 1200), high: bandAvg(1200, 3500), fric: bandAvg(3500, 8000), centroid: centroid };
+  }
+
+  /* ---------- mic mode ---------- */
+  var btnMic = $('btnMic');
+  btnMic.addEventListener('click', function () {
+    if (mode === 'mic') { stopMic(); return; }
+    if (!ensureCtx()) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setStatus('المتصفح ما كيدعمش الميكرو'); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      stopFile(); stopTTS();
+      micStream = stream;
+      micSource = actx.createMediaStreamSource(stream);
+      micSource.connect(analyser);
+      micSource.connect(recDest);
+      mode = 'mic';
+      btnMic.textContent = '⏹ وقف الميكرو';
+      setStatus('الميكرو خدام — هضر');
+    }).catch(function () { setStatus('ما قدرناش نشغلو الميكرو'); });
+  });
+  function stopMic() {
+    if (micSource) { try { micSource.disconnect(); } catch (e) {} micSource = null; }
+    if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; }
+    if (mode === 'mic') mode = 'idle';
+    btnMic.textContent = '🎤 ميكرو';
+  }
+
+  /* ---------- file mode ---------- */
+  var fileAudio = $('fileAudio'), btnPlay = $('btnPlay'), progRow = $('progRow'), prog = $('prog');
+  $('btnFile').addEventListener('click', function () { $('fileInput').click(); });
+  $('fileInput').addEventListener('change', function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    if (!ensureCtx()) return;
+    stopMic(); stopTTS();
+    fileAudio.src = URL.createObjectURL(f);
+    fileAudio.play().then(function () {
+      mode = 'file';
+      btnPlay.classList.remove('hidden');
+      btnPlay.textContent = '⏸';
+      progRow.classList.add('show');
+      setStatus('الصوت خدام');
+    }).catch(function () { setStatus('ما قدرناش نشغلو الملف'); });
+  });
+  function stopFile() {
+    if (!fileAudio.paused) fileAudio.pause();
+    if (mode === 'file') mode = 'idle';
+    btnPlay.classList.add('hidden');
+    progRow.classList.remove('show');
+  }
+  btnPlay.addEventListener('click', function () {
+    if (fileAudio.paused) { fileAudio.play(); btnPlay.textContent = '⏸'; mode = 'file'; }
+    else { fileAudio.pause(); btnPlay.textContent = '▶'; if (mode === 'file') mode = 'idle'; }
+  });
+  fileAudio.addEventListener('ended', function () { btnPlay.textContent = '▶'; if (mode === 'file') mode = 'idle'; });
+  fileAudio.addEventListener('timeupdate', function () {
+    if (fileAudio.duration) {
+      prog.value = Math.round(fileAudio.currentTime / fileAudio.duration * 1000);
+      $('progCur').textContent = fmtTime(fileAudio.currentTime);
+      $('progDur').textContent = fmtTime(fileAudio.duration);
+    }
+  });
+  prog.addEventListener('input', function () {
+    if (fileAudio.duration) fileAudio.currentTime = prog.value / 1000 * fileAudio.duration;
+  });
+  function fmtTime(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+
+  /* ---------- TTS mode (text estimator) ---------- */
+  var ttsTimer = null, ttsViseme = 'closed';
+  $('btnSpeak').addEventListener('click', function () {
+    var text = $('txtSpeak').value.trim();
+    if (!text) { setStatus('كتب شي حاجة أولا'); return; }
+    if (!('speechSynthesis' in window)) { setStatus('المتصفح ما فيهش النطق'); return; }
+    stopMic(); stopFile(); stopTTS();
+    var u = new SpeechSynthesisUtterance(text);
+    var voices = window.speechSynthesis.getVoices();
+    var ar = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang === 'ar-MA') { ar = voices[i]; break; }
+      if (!ar && voices[i].lang && voices[i].lang.indexOf('ar') === 0) ar = voices[i];
+    }
+    if (ar) { u.voice = ar; u.lang = ar.lang; } else u.lang = 'ar-SA';
+    u.rate = 1;
+    mode = 'tts';
+    var idx = 0;
+    var chars = text.split('');
+    ttsTimer = setInterval(function () {
+      if (idx >= chars.length) { ttsViseme = 'closed'; return; }
+      ttsViseme = letterViseme(chars[idx]);
+      idx++;
+    }, 105);
+    u.onend = u.onerror = function () { stopTTS(); setStatus(''); };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    setStatus('كيهضر…');
+  });
+  function stopTTS() {
+    if (ttsTimer) { clearInterval(ttsTimer); ttsTimer = null; }
+    ttsViseme = 'closed';
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (mode === 'tts') mode = 'idle';
+  }
+
+  /* ---------- recording (SVG -> canvas -> webm) ---------- */
+  var recorder = null, recChunks = [], recRAF = 0, recImgBusy = false;
+  var recCanvas = $('recCanvas'), recCtx2d = recCanvas.getContext('2d');
+  var stageSvg = $('stage');
+  function drawStageToCanvas() {
+    if (recImgBusy) return;
+    recImgBusy = true;
+    try {
+      var xml = new XMLSerializer().serializeToString(stageSvg);
+      var url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+      var img = new Image();
+      img.onload = function () {
+        try { recCtx2d.drawImage(img, 0, 0, 1280, 720); } catch (e) {}
+        URL.revokeObjectURL(url);
+        recImgBusy = false;
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); recImgBusy = false; };
+      img.src = url;
+    } catch (e) { recImgBusy = false; }
+  }
+  $('btnRec').addEventListener('click', function () {
+    if (recorder) return;
+    if (mode !== 'tts' && !ensureCtx()) return;
+    try {
+      recChunks = [];
+      drawStageToCanvas();
+      var stream = recCanvas.captureStream(30);
+      if (mode !== 'tts' && recDest && recDest.stream) {
+        recDest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); });
+      }
+      var rec = null;
+      try { rec = new MediaRecorder(stream, { mimeType: 'video/webm' }); }
+      catch (e) { rec = new MediaRecorder(stream); }
+      recorder = rec;
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) recChunks.push(e.data); };
+      rec.onstop = finishRec;
+      rec.start(250);
+      var loop = function () { if (recorder) { drawStageToCanvas(); recRAF = requestAnimationFrame(loop); } };
+      loop();
+      $('btnRec').classList.add('hidden');
+      $('btnStopRec').classList.remove('hidden');
+      setStatus(mode === 'tts' ? 'كنسجل… (النطق ما كيتسجلش)' : 'كنسجل…');
+    } catch (e) {
+      recorder = null;
+      setStatus('التسجيل ما خدمش فهاد المتصفح');
+    }
+  });
+  $('btnStopRec').addEventListener('click', function () {
+    if (recorder) { try { recorder.stop(); } catch (e) { finishRec(); } }
+  });
+  function finishRec() {
+    cancelAnimationFrame(recRAF);
+    recorder = null;
+    $('btnRec').classList.remove('hidden');
+    $('btnStopRec').classList.add('hidden');
+    if (recChunks.length) {
+      var blob = new Blob(recChunks, { type: 'video/webm' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'karton.webm';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      setStatus('تحمل التسجيل');
+    } else setStatus('التسجيل ما خدمش فهاد المتصفح');
+  }
+
+  /* ---------- blink + main loop ---------- */
+  var lidL = $('lidL'), lidR = $('lidR'), headGroup = $('headGroup'), charGroup = $('charGroup');
+  var nextBlink = performance.now() + 2600, blinkStart = -1;
+  function lidScale(path, cx, s) {
+    path.setAttribute('transform', 'translate(' + cx + ' 268) scale(1 ' + s.toFixed(3) + ') translate(' + (-cx) + ' -268)');
+  }
+  var smoothVol = 0, visemeShown = 'closed', visemeSince = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var target = 'closed', vol = 0;
+    if ((mode === 'mic' || mode === 'file') && analyser) {
+      var b = analyse();
+      vol = Math.min(1, b.rms);
+      target = classify(b);
+    } else if (mode === 'tts') {
+      target = ttsViseme;
+      vol = target === 'closed' ? 0.05 : 0.55;
+    }
+    smoothVol += (vol - smoothVol) * (vol > smoothVol ? 0.5 : 0.18);
+    if (target !== visemeShown && now - visemeSince >= 40) { visemeShown = target; visemeSince = now; }
+    setMouth(visemeShown, smoothVol);
+    /* blink */
+    if (blinkStart < 0 && now >= nextBlink) blinkStart = now;
+    var lidS = 0.02;
+    if (blinkStart >= 0) {
+      var p = (now - blinkStart) / 170;
+      if (p >= 1) { blinkStart = -1; nextBlink = now + 2400 + Math.random() * 2600; }
+      else lidS = 0.02 + 0.98 * Math.sin(Math.PI * p);
+    }
+    lidScale(lidL, 600, lidS);
+    lidScale(lidR, 680, lidS);
+    /* head bob + tilt */
+    var bob = Math.sin(now * 0.0016) * 1.4 - smoothVol * 4;
+    var tilt = Math.sin(now * 0.0009) * (0.5 + smoothVol * 1.6);
+    headGroup.setAttribute('transform', 'translate(0 ' + bob.toFixed(2) + ') rotate(' + tilt.toFixed(2) + ' 640 400)');
+    charGroup.setAttribute('transform', 'translate(0 ' + (Math.sin(now * 0.0016 + 0.6) * 1.1).toFixed(2) + ')');
+  }
+  requestAnimationFrame(frame);
+})();
+}
+</script>
+</body>
+</html>
