@@ -177,8 +177,12 @@ rep("""  function lidScale(path, cx, s) {
   }""")
 rep("""    lidScale(lidL, 600, lidS);
     lidScale(lidR, 680, lidS);""",
-    """    if (lidPivots.length > 0) lidScale(lidL, lidPivots[0].x, lidPivots[0].y, lidS);
-    if (lidPivots.length > 1) lidScale(lidR, lidPivots[1].x, lidPivots[1].y, lidS);""")
+    """    var lidVis = blinkStart >= 0;
+    if (lidPivots.length > 0) { lidL.style.display = lidVis ? '' : 'none'; if (lidVis) lidScale(lidL, lidPivots[0].x, lidPivots[0].y, lidS); }
+    if (lidPivots.length > 1) { lidR.style.display = lidVis ? '' : 'none'; if (lidVis) lidScale(lidR, lidPivots[1].x, lidPivots[1].y, lidS); }""")
+
+rep("      else lidS = 0.02 + 0.98 * Math.sin(Math.PI * p);",
+    "      else lidS = Math.max(0.06, Math.sin(Math.PI * p));")
 
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(html)
 print('index.html written:', len(html.encode('utf-8')), 'bytes')

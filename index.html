@@ -665,10 +665,11 @@ if (typeof document !== 'undefined') {
     if (blinkStart >= 0) {
       var p = (now - blinkStart) / 170;
       if (p >= 1) { blinkStart = -1; nextBlink = now + 2400 + Math.random() * 2600; }
-      else lidS = 0.02 + 0.98 * Math.sin(Math.PI * p);
+      else lidS = Math.max(0.06, Math.sin(Math.PI * p));
     }
-    if (lidPivots.length > 0) lidScale(lidL, lidPivots[0].x, lidPivots[0].y, lidS);
-    if (lidPivots.length > 1) lidScale(lidR, lidPivots[1].x, lidPivots[1].y, lidS);
+    var lidVis = blinkStart >= 0;
+    if (lidPivots.length > 0) { lidL.style.display = lidVis ? '' : 'none'; if (lidVis) lidScale(lidL, lidPivots[0].x, lidPivots[0].y, lidS); }
+    if (lidPivots.length > 1) { lidR.style.display = lidVis ? '' : 'none'; if (lidVis) lidScale(lidR, lidPivots[1].x, lidPivots[1].y, lidS); }
     /* head bob + tilt */
     var bob = Math.sin(now * 0.0016) * 1.4 - smoothVol * 4;
     var tilt = Math.sin(now * 0.0009) * (0.5 + smoothVol * 1.6);
